@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    web-application-type: reactive
+  application:
+    name: file-management-gateway
+  config:
+    import: optional:nacos:file-management-gateway.yml
+  codec:
+    max-in-memory-size: 100MB
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      httpclient:
+        connect-timeout: 30000
+        response-timeout: 300s
+        pool:
+          max-idle-time: 60s
+      routes:
+        # 认证服务
+        - id: auth-service
+          uri: lb://file-management-auth
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=0
+        # 用户服务
+        - id: user-service
+          uri: lb://file-management-user
+          predicates:
+            - Path=/user/**
+          filters:
+            - StripPrefix=0
+        # 文件服务
+        - id: file-service
+          uri: lb://file-management-file
+          predicates:
+            - Path=/file/**
+          filters:
+            - StripPrefix=0
+        # 分享服务
+        - id: share-service
+          uri: lb://file-management-share
+          predicates:
+            - Path=/share/**
+          filters:
+            - StripPrefix=0
+        # 管理服务
+        - id: admin-service
+          uri: lb://file-management-admin
+          predicates:
+            - Path=/admin/**
+          filters:
+            - StripPrefix=0

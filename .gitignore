@@ -1,0 +1,77 @@
+# ====================
+# IDE & Editor
+# ====================
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ====================
+# Java / Maven
+# ====================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.tmp
+
+# Maven wrapper (optional, uncomment if you commit it)
+# !.mvn/wrapper/maven-wrapper.jar
+
+# ====================
+# Node.js / Frontend
+# ====================
+node_modules/
+dist/
+.npm/
+.cache/
+
+# ====================
+# Environment & Config
+# ====================
+.env
+.env.local
+.env.*.local
+*.env
+
+# Application config with sensitive info (keep template)
+# application-local.yml
+
+# ====================
+# OS Files
+# ====================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ====================
+# Logs
+# ====================
+logs/
+*.log
+
+# ====================
+# Build Artifacts
+# ====================
+build/
+out/
+.gradle/
+
+# ====================
+# Test
+# ====================
+*.test
+*.spec

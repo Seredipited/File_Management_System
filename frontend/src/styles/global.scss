@@ -1,0 +1,161 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #E8734A;
+  --primary-light: #F4A460;
+  --primary-dark: #D4652F;
+  --accent: #F2C94C;
+  --accent-light: #F8D979;
+  --bg-primary: #1A1410;
+  --bg-secondary: #241D18;
+  --bg-card: #2C221B;
+  --bg-hover: #3A2E24;
+  --text-primary: #FFFFFF;
+  --text-secondary: #C4A882;
+  --text-muted: #8B7355;
+  --border-color: #4A3B2E;
+  --success: #68B87A;
+  --warning: #ED8936;
+  --danger: #E07060;
+  --gradient-1: linear-gradient(135deg, #E8734A 0%, #F2C94C 100%);
+  --gradient-2: linear-gradient(135deg, #E8734A 0%, #E07060 100%);
+  --gradient-3: linear-gradient(135deg, #F2C94C 0%, #ED8936 100%);
+  --gradient-hero: linear-gradient(135deg, #1A1410 0%, #241D18 40%, #2C221B 70%, #3D2A1C 100%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(232, 115, 74, 0.3);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(232, 115, 74, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(242, 201, 76, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(237, 137, 54, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* 链接样式 */
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+a:hover {
+  color: var(--accent);
+}
+
+/* Element Plus 主题覆盖 */
+.el-button--primary {
+  --el-button-bg-color: var(--primary);
+  --el-button-border-color: var(--primary);
+  --el-button-hover-bg-color: var(--primary-dark);
+  --el-button-hover-border-color: var(--primary-dark);
+}
+
+.el-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.el-dialog {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+.el-menu {
+  background: transparent !important;
+  border-right: none !important;
+}
+
+.el-input__wrapper {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.el-input__inner {
+  color: var(--text-primary) !important;
+}
+
+.glass-card {
+  background: rgba(44, 34, 27, 0.6) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 115, 74, 0.2) !important;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(232, 115, 74, 0.4) !important;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.gradient-text {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-btn {
+  background: var(--gradient-1) !important;
+  border: none !important;
+  color: white !important;
+  transition: all 0.3s ease !important;
+}
+.gradient-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
